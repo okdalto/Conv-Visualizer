@@ -1,10 +1,10 @@
-# conv_visualizer
+# Conv-Visualizer
 
 A step-by-step 3D animation of a convolutional neural network classifying a digit you draw, made with Processing and OpenGL instancing.
 
 Status: finished in 2024 and shown at [Design Korea 2024](https://designkorea.kidp.or.kr/).
 
-![conv_visualizer](assets/DSC00115.JPG)
+![Conv-Visualizer](assets/DSC00115.JPG)
 
 [![Video: CNN (Convolutional Neural Network) Visualization](https://img.youtube.com/vi/gqsYY4LKwFI/0.jpg)](https://www.youtube.com/watch?v=gqsYY4LKwFI)
 
@@ -32,7 +32,7 @@ Every convolution uses 3 × 3 filters, padding 1 and stride 2, followed by ReLU.
 You need [Processing](https://processing.org/download/) and two libraries: [oscP5](https://www.sojamo.de/libraries/oscp5/) and [PeasyCam](https://mrfeinberg.com/peasycam/). Install both from the library manager in the Processing editor (Sketch > Import Library).
 
 ```bash
-git clone https://github.com/okdalto/conv_visualizer.git
+git clone https://github.com/okdalto/Conv-Visualizer.git
 ```
 
 The project is two sketches that run at the same time:
@@ -87,8 +87,8 @@ As Arthur C. Clarke wrote, *"Any sufficiently advanced technology is indistingui
 | Year | Project | Network | Runs on |
 |---|---|---|---|
 | 2019 | [VisualizeMNIST](https://github.com/okdalto/VisualizeMNIST) ([web](https://okdalto.github.io/VisualizeMNIST_web/)) | MLP | Processing, browser |
-| 2023 | [CNN-visualization](https://github.com/okdalto/CNN-visualization) | CNN, all layers at once | Processing |
-| 2024 | **conv_visualizer** | CNN, step by step | Processing + OpenGL |
+| 2023 | [CNN-Visualizer](https://github.com/okdalto/CNN-Visualizer) | CNN, all layers at once | Processing |
+| 2024 | **Conv-Visualizer** | CNN, step by step | Processing + OpenGL |
 | 2026 | [GPT-Visualizer](https://github.com/okdalto/GPT-Visualizer) | GPT | Python + OpenGL |
 
 ## Credits
