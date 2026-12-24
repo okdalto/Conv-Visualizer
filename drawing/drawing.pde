@@ -25,9 +25,10 @@ void setup() {
   fullScreen(1);
   //font = createFont("NotoSansKR-Bold.ttf", 32); // 맑은 고딕 사용 예시
   //textFont(font);
-  /* start oscP5, listening for incoming messages at port 12000 */
+  /* This sketch only sends. oscP5 still opens a listening port, so use 12001
+     and leave 12000 to the visualizer. */
   OscProperties op = new OscProperties();
-  op.setListeningPort(12000);
+  op.setListeningPort(12001);
   op.setDatagramSize(10000);
   oscP5 = new OscP5(this, op);
 
