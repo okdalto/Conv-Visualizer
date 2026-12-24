@@ -65,7 +65,7 @@ The number keys overwrite files in `visualizer/data` without asking. Slots 1–5
 
 - **Inference from scratch.** Matrix multiplication, convolution, ReLU and softmax are written in Processing (`Tensor.pde`, `Conv2D.pde`, `MLP.pde`) and were checked against PyTorch. Training was done in PyTorch; the weights are text files in `visualizer/data`.
 - **Two sketches, one message.** The drawing sketch sends its 32 × 32 canvas as a single Open Sound Control (OSC) message.
-- **Instancing.** Processing spends one draw call per box, which is too slow for this many boxes. The visualizer goes through PJOGL to OpenGL, puts position, size and colour in vertex buffers, and draws each tensor with one instanced call.
+- **Instancing.** Processing spends one draw call per box, which is too slow for this many boxes. The visualizer goes through PJOGL to OpenGL, puts position, size and color in vertex buffers, and draws each tensor with one instanced call.
 - **Outlines.** Custom shaders cannot use Processing's `stroke`, so the boxes are first drawn slightly larger in white with front faces culled, then drawn again on top.
 
 The making-of linked above tells the longer story, from the first MLP version to this one.
