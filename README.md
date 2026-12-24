@@ -1,121 +1,100 @@
+# conv_visualizer
 
-# Convolution Visualization Project
+A step-by-step 3D animation of a convolutional neural network classifying a digit you draw, made with Processing and OpenGL instancing.
 
-![main image](https://github.com/okdalto/conv_visualizer/blob/main/assets/DSC00115.JPG?raw=true)
+Status: finished in 2024 and shown at [Design Korea 2024](https://designkorea.kidp.or.kr/).
 
-[![video](http://img.youtube.com/vi/gqsYY4LKwFI/0.jpg)](http://www.youtube.com/watch?v=gqsYY4LKwFI "CNN(Convolutional Neural Network) Visualization")
+![conv_visualizer](assets/DSC00115.JPG)
 
-한국어로 된 제작기를 보고 싶다면 저의 [블로그](https://okdalto.github.io/%EC%9E%91%EC%97%85/%EC%BB%A8%EB%B3%BC%EB%A3%A8%EC%85%98-%EC%8B%9C%EA%B0%81%ED%99%94-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/)를 방문해주세요
+[![Video: CNN (Convolutional Neural Network) Visualization](https://img.youtube.com/vi/gqsYY4LKwFI/0.jpg)](https://www.youtube.com/watch?v=gqsYY4LKwFI)
 
-## Getting Started
+[Video](https://www.youtube.com/watch?v=gqsYY4LKwFI) · Making-of ([English](https://okdalto.github.io/en/neural-network-visualization/), [한국어 제작기](https://okdalto.github.io/work/neural-network-visualization/))
 
-This project is divided into two main parts:
+## What it shows
 
-1. **Drawing**:
-   - Provides an interactive canvas for users to draw numbers or shapes.
-   - Uses Open Sound Control (OSC) to send the drawn image to the visualization part.
-   - Converts canvas pixel data into OSC messages and transmits it to a specified address and port.
+You draw a digit in one window. The other window plays the network's inference on it, one layer after another: filters slide over the input and collapse into the next layer, the last feature maps unroll into a vector, and each row of weights in the fully connected layers lands on that vector and becomes one value of the next layer.
 
-2. **Visualization**:
-   - Processes the image data received from the Drawing part.
-   - Visualizes how neural network layers (e.g., convolutional and fully connected layers) process the input image step by step.
+| Step | Output size (channels × height × width) |
+|---|---|
+| Input | 1 × 32 × 32 |
+| Convolution 1 | 16 × 16 × 16 |
+| Convolution 2 | 32 × 8 × 8 |
+| Convolution 3 | 32 × 4 × 4 |
+| Convolution 4 | 32 × 2 × 2 |
+| Reshape | 128 |
+| Fully connected 1 | 128 |
+| Fully connected 2, softmax | 10 |
 
-### Prerequisites
-- **[Processing](https://processing.org/)**: For running the visualization.
-- **[oscP5](https://www.sojamo.de/libraries/oscp5/)**: For communication between drawing program and the visualization program.
-- **[PeasyCam](https://mrfeinberg.com/peasycam/)**: Required for the camera control.
-  
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/convolution-visualization.git
-   ```
-2. Install dependencies:
-   - Processing with oscP5, peasycam libraries.
-3. Run the Processing sketches.
+Every convolution uses 3 × 3 filters, padding 1 and stride 2, followed by ReLU. There is no pooling layer; the stride does the downsampling.
 
-## Introduction
+## Run
 
-AI is undoubtedly one of the hottest topics in the world today. NVIDIA's rise to Nasdaq's top spot, Nobel Prize recognition for AI pioneers, and nations prioritizing AI research all highlight its global importance. Graphics cards are now considered strategic assets, and discussions about AI dominate news, forums, and even casual conversations. Yet, how well do we really understand AI? What does it truly mean, and how does it work?
+You need [Processing](https://processing.org/download/) and two libraries: [oscP5](https://www.sojamo.de/libraries/oscp5/) and [PeasyCam](https://mrfeinberg.com/peasycam/). Install both from the library manager in the Processing editor (Sketch > Import Library).
 
-This project began as a deeply personal journey of discovery, rooted in curiosity and skepticism about the mechanics of neural networks. It has evolved into a comprehensive visualization tool designed to demystify AI, showcasing how simple mathematical operations come together to achieve incredible results.
+```bash
+git clone https://github.com/okdalto/conv_visualizer.git
+```
 
----
+The project is two sketches that run at the same time:
 
-## Motivation
+1. Open `visualizer/visualizer.pde` and run it. It fills display 2.
+2. Open `drawing/drawing.pde` and run it. It fills display 1.
+3. Draw a digit in the square and press **Predict**.
 
-### Starting Point
-The project started when I began learning AI with the book *"Deep Learning from Scratch"*. Following its examples, I was both intrigued and skeptical: could a series of matrix multiplications and simple activation functions truly classify handwritten digits? It seemed too simple, so I decided to build everything from scratch, starting with matrix multiplication, to see it for myself.
+Start the visualizer first. A digit sent while it is not running is lost.
 
-### Development Challenges
-- **Language Choice**: I chose Java with Processing for its simplicity and familiarity, but later realized its limitations for rendering-intensive tasks.
-- **Separation of Training and Visualization**: Training was done in PyTorch, and the weights were exported to be visualized in Processing.
-- **Core Operations**: Implemented matrix multiplication, activation functions, and softmax, validating every result against PyTorch outputs.
+**One monitor:** comment out `fullScreen(P3D, 2);` in `visualizer/visualizer.pde`, which leaves the 600 × 600 window set on the line above it, and replace `fullScreen(1);` in `drawing/drawing.pde` with `size(1400, 1000);`.
 
-### Initial Success
-When the core calculations worked as expected, it was a revelation. Simple arithmetic and elementary functions could indeed power a neural network. It was both humbling and awe-inspiring to realize how such basic building blocks could lead to sophisticated AI systems.
+**Two computers:** change `127.0.0.1` in `drawing/drawing.pde` to the address of the computer running the visualizer. The visualizer listens on UDP port 12000.
 
----
+## Controls
 
-## Project Evolution
+| Window | Input | Action |
+|---|---|---|
+| Drawing | Drag in the square | Draw |
+| Drawing | **Predict** button | Send the digit and clear the square |
+| Visualizer | Mouse drag, wheel | Orbit and zoom (PeasyCam) |
+| Visualizer | `c` | Play the animation again from the first layer |
+| Visualizer | `q` `w` `e` `r` `t` `y` `u` `i` `o` `p` | Go to saved camera view 1 2 3 4 5 6 7 8 9 0 |
+| Visualizer | `0`–`9` | Save the current camera view in that slot |
+| Both | `Esc` | Quit |
 
-### Drawing and Visualization Separation
-The project is divided into two main parts:
-1. **Drawing**:
-   - Provides a canvas for users to draw numbers or shapes.
-   - The drawn image is sent to the visualizer using the OSC (Open Sound Control) protocol.
-   - OSC messages carry pixel data from the canvas and send it over the network.
-2. **Visualization**:
-   - Visualizes neural network operations using the received image data.
-   - Demonstrates each layer of the neural network (convolution, pooling, fully connected) visually.
+The number keys overwrite files in `visualizer/data` without asking. Slots 1–5 are the views the animation itself moves through; `git checkout -- visualizer/data` brings them back. Slots 6–9 and 0 are empty until you save one.
 
-### Adding Convolutional Layers
-To improve performance, I introduced convolutional modules and data augmentation (e.g., affine transformations). Visualizing convolutional operations brought new challenges:
-- Displaying how filters move across the input.
-- Showing the connections between input, intermediate computations, and output layers.
-- Animating the convolutional process for clarity.
+## How it works
 
-### Reshaping and MLP Visualization
-Following the convolutional layers:
-- **Reshape Visualization**: Demonstrated how data transitions from convolutional outputs to flattened tensors for fully connected layers.
-- **MLP Visualization**: Showed how weights and biases interact with flattened inputs through matrix multiplications.
+- **Inference from scratch.** Matrix multiplication, convolution, ReLU and softmax are written in Processing (`Tensor.pde`, `Conv2D.pde`, `MLP.pde`) and were checked against PyTorch. Training was done in PyTorch; the weights are text files in `visualizer/data`.
+- **Two sketches, one message.** The drawing sketch sends its 32 × 32 canvas as a single Open Sound Control (OSC) message.
+- **Instancing.** Processing spends one draw call per box, which is too slow for this many boxes. The visualizer goes through PJOGL to OpenGL, puts position, size and colour in vertex buffers, and draws each tensor with one instanced call.
+- **Outlines.** Custom shaders cannot use Processing's `stroke`, so the boxes are first drawn slightly larger in white with front faces culled, then drawn again on top.
 
----
+The making-of linked above tells the longer story, from the first MLP version to this one.
 
-## Overcoming Performance Issues
+## Known limits
 
-### Draw Call Bottleneck
-Processing's rendering limitations became apparent with the growing number of visualized elements. Each box in the visualization required an individual draw call, significantly slowing down rendering.
+- There is no sound. No code plays the `.wav` files in `visualizer/data/music`.
+- The visualizer needs OpenGL 4: it asks for a GL4 context and its shaders are `#version 400 core`. macOS support is unconfirmed.
+- The drawing square sits at a fixed pixel position and needs a display at least 900 pixels high.
 
-### GPU Acceleration with OpenGL
-To solve this:
-- **Instancing**: Leveraged OpenGL instancing to render thousands of boxes efficiently with a single draw call.
-- **Shaders**: Developed custom GLSL shaders for vertex and fragment operations, including techniques like normal-based outlines and backface culling for better visualization.
-- **VBOs**: Used Vertex Buffer Objects to send position, size, and color data to the GPU.
+## Why
 
----
+This started when I was learning from the book *Deep Learning from Scratch*. Could a series of matrix multiplications and simple activation functions really classify handwritten digits? It seemed too simple, so I built everything from matrix multiplication up to see it for myself.
 
-## Results
+As Arthur C. Clarke wrote, *"Any sufficiently advanced technology is indistinguishable from magic."* This project shows the arithmetic behind the magic.
 
-The final tool is capable of:
-1. **Visualizing Neural Network Layers**: Including convolutional layers, reshaping, and fully connected layers.
-2. **Interactive Input**: Allows users to draw numbers and see the network's inference process in real-time.
-3. **Efficient Rendering**: Handles thousands of visualized elements smoothly, thanks to OpenGL optimization.
+## The series
 
----
+| Year | Project | Network | Runs on |
+|---|---|---|---|
+| 2019 | [VisualizeMNIST](https://github.com/okdalto/VisualizeMNIST) ([web](https://okdalto.github.io/VisualizeMNIST_web/)) | MLP | Processing, browser |
+| 2023 | [CNN-visualization](https://github.com/okdalto/CNN-visualization) | CNN, all layers at once | Processing |
+| 2024 | **conv_visualizer** | CNN, step by step | Processing + OpenGL |
+| 2026 | [GPT-Visualizer](https://github.com/okdalto/GPT-Visualizer) | GPT | Python + OpenGL |
 
-## Lessons Learned
+## Credits
 
-1. **Complexity in Simplicity**: AI is built on simple mathematical principles, yet these principles combine to achieve incredible complexity.
-2. **Visualization as Communication**: Making AI understandable requires not only technical accuracy but also intuitive and clear presentation.
-3. **Performance Engineering**: Balancing high-quality visuals with real-time interactivity is a challenging but rewarding task.
+[oscP5](https://www.sojamo.de/libraries/oscp5/) by Andreas Schlegel and [PeasyCam](https://mrfeinberg.com/peasycam/) by Jonathan Feinberg. Neither is included here.
 
----
+## License
 
-## Why This Matters
-
-AI often feels like magic, but it's fundamentally a product of mathematics and engineering. By visualizing its inner workings, this project aims to:
-- **Educate**: Help people understand the mechanics behind AI.
-- **Inspire**: Showcase the beauty of the processes driving modern AI.
-
-As Isaac Asimov once said, *"Any sufficiently advanced technology is indistinguishable from magic."* This project reveals the magic—and the science—behind AI.
+[GPL-3.0](LICENSE)
